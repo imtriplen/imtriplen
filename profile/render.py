@@ -39,8 +39,6 @@ CONFIG = {
     "roles": [
         "Full-Stack Developer",
         "Cyber Security Student",
-        "Red Team Enthusiast",
-        "Open-Source Builder",
     ],
     "location": "Kochi, Kerala, India",
     "college": "RedTeam Hacker Academy",
