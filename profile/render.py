@@ -22,16 +22,16 @@ FONTS = ROOT / "fonts"
 STATIC = os.environ.get("STATIC", "0") == "1"
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 
-BG = "#0F1012"
-BORDER = "#26292E"
-TEXT = "#F3EEE6"
-MUTED = "#A29C94"
-ORANGE = "#FF8A3D"
-BUTTER = "#FFD45C"
-SAGE = "#8FD694"
-BLUSH = "#FF9EB1"
-DARK = "#14110D"
-HEAT = ["#1C1E22", "#2E4429", "#4C7A38", "#8FD694", "#FFD45C", "#FF8A3D"]
+BG = "#050506"
+BORDER = "#27272B"
+TEXT = "#F7F7F7"
+MUTED = "#A1A1A7"
+ORANGE = "#FF2B2B"
+BUTTER = "#FFFFFF"
+SAGE = "#B9B9BF"
+BLUSH = "#8E8E95"
+DARK = "#050506"
+HEAT = ["#19191C", "#3A0E10", "#7A1014", "#B8141B", "#FF2B2B", "#FFFFFF"]
 
 CONFIG = {
     "name": "TripleN",
@@ -44,7 +44,7 @@ CONFIG = {
     ],
     "location": "Kochi, Kerala, India",
     "college": "RedTeam Hacker Academy",
-    "years": "Cyber Security / Red Team",
+    "years": "Cyber Security",
     "learning": "Cloud security, advanced React and offensive tooling",
     "email": "triplenback001@gmail.com",
     "projects": [
@@ -147,7 +147,7 @@ def luminance(hex_color):
 
 def logo_color(hex_color):
     if luminance(hex_color) > 0.72:
-        return mix(hex_color, "#2B2620", 0.62)
+        return mix(hex_color, "#27272B", 0.62)
     return hex_color
 
 
@@ -322,7 +322,7 @@ def card_shell(card, kicker, title, note=None, accent=ORANGE, y=44):
 
 def sample_pill(card, x, y):
     card.add(
-        f'<g><rect x="{x}" y="{y}" width="84" height="22" rx="11" fill="#191B1F" stroke="{BORDER}"/>'
+        f'<g><rect x="{x}" y="{y}" width="84" height="22" rx="11" fill="#141416" stroke="{BORDER}"/>'
         f'<circle cx="{x+13}" cy="{y+11}" r="3.2" fill="{BUTTER}"/>'
         + card.text(x + 22, y + 15, "SAMPLE DATA", 8.5, 500, BUTTER, mono=True, ls="0.8")
         + "</g>"
@@ -585,8 +585,8 @@ def scrape_achievements(login):
 
 
 def sample_languages():
-    rows = [("Python", "#3776AB", 38), ("TypeScript", "#3178C6", 27), ("JavaScript", "#F7DF1E", 16),
-            ("Go", "#00ADD8", 8), ("Rust", "#000000", 5), ("Other", "#A29C94", 6)]
+    rows = [("Python", "#FF2B2B", 38), ("TypeScript", "#FFFFFF", 27), ("JavaScript", "#B9B9BF", 16),
+            ("Go", "#8E8E95", 8), ("Rust", "#000000", 5), ("Other", "#A1A1A7", 6)]
     return [{"name": n, "color": c, "bytes": p, "pct": p} for n, c, p in rows]
 
 
@@ -613,10 +613,10 @@ def download_avatar(login, avatar_url=""):
             return Image.open(cache).convert("RGB")
         except Exception:
             pass
-    image = Image.new("RGB", (320, 320), "#17191D")
+    image = Image.new("RGB", (320, 320), "#141416")
     draw = ImageDraw.Draw(image)
     for y in range(320):
-        draw.line([(0, y), (320, y)], fill=mix("#1B1E22", "#2A2118", y / 319))
+        draw.line([(0, y), (320, y)], fill=mix("#18181A", "#3A0C0E", y / 319))
     draw.ellipse((40, 40, 280, 280), fill=ORANGE)
     image = image.filter(ImageFilter.GaussianBlur(0.4))
     draw = ImageDraw.Draw(image)
@@ -714,7 +714,7 @@ def card_header(d):
         f'<stop offset=".7" stop-color="{SAGE}"/><stop offset="1" stop-color="{ORANGE}"/></linearGradient>'
         '<linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">'
         f'<stop offset="0" stop-color="{BUTTER}" stop-opacity="0"/>'
-        '<stop offset=".5" stop-color="#FFF7D6" stop-opacity=".92"/>'
+        '<stop offset=".5" stop-color="#FFFFFF" stop-opacity=".92"/>'
         f'<stop offset="1" stop-color="{BUTTER}" stop-opacity="0"/></linearGradient>'
         '<radialGradient id="avGlow" cx="50%" cy="50%" r="50%">'
         f'<stop offset=".55" stop-color="{ORANGE}" stop-opacity="0"/>'
@@ -753,7 +753,7 @@ def card_header(d):
             f'<rect x="-1.7" y="-163" width="3.4" height="{8 + level * 3.6:.1f}" rx="1.7" '
             f'fill="{HEAT[level]}" opacity="{0.55 + level * 0.09:.2f}"/></g>'
         )
-    card.add('<circle cx="250" cy="203" r="178" fill="none" stroke="#3A3E44" stroke-width="1" stroke-dasharray="2 9" opacity=".8"/>')
+    card.add('<circle cx="250" cy="203" r="178" fill="none" stroke="#3A3A3E" stroke-width="1" stroke-dasharray="2 9" opacity=".8"/>')
     card.add(f'<g class="{A} spin"><circle cx="250" cy="203" r="124" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round"/></g>')
     card.add(f'<circle cx="250" cy="203" r="132" fill="none" stroke="{BORDER}" stroke-width="1"/>')
     rng = random.Random(7)
@@ -777,12 +777,13 @@ def card_header(d):
     card.add(f'<circle cx="250" cy="203" r="118" fill="none" stroke="{BORDER}" stroke-width="2"/>')
 
     orbit = ["react", "nodejs", "typescript", "docker", "python", "linux", "git", "mongodb"]
+    orbit_colors = [ORANGE, BUTTER, SAGE, BLUSH]
     for i, key in enumerate(orbit):
         angle = math.radians(i * 45 + 20)
         x, y = 250 + 178 * math.cos(angle), 203 + 178 * math.sin(angle)
         card.add(
             f'<g class="rest" transform="translate({x:.1f},{y:.1f})"><circle r="17" '
-            f'fill="#17191D" stroke="{BORDER}"/>' + logo(key, 0, 0, 17) + "</g>"
+            f'fill="#141416" stroke="{BORDER}"/>' + logo(key, 0, 0, 17, orbit_colors[i % len(orbit_colors)]) + "</g>"
         )
     if not STATIC:
         inner = []
@@ -792,7 +793,7 @@ def card_header(d):
             inner.append(
                 f'<g transform="translate({x:.1f},{y:.1f})"><g>'
                 '<animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="34s" repeatCount="indefinite"/>'
-                f'<circle r="17" fill="#17191D" stroke="{BORDER}"/>' + logo(key, 0, 0, 17) + "</g></g>"
+                f'<circle r="17" fill="#141416" stroke="{BORDER}"/>' + logo(key, 0, 0, 17, orbit_colors[i % len(orbit_colors)]) + "</g></g>"
             )
         card.add(
             '<g class="smil"><g><animateTransform attributeName="transform" type="rotate" '
@@ -800,7 +801,7 @@ def card_header(d):
             + "".join(inner) + "</g></g>"
         )
     card.add(
-        f'<g><rect x="155" y="401" width="190" height="27" rx="13.5" fill="#17191D" stroke="{BORDER}"/>'
+        f'<g><rect x="155" y="401" width="190" height="27" rx="13.5" fill="#141416" stroke="{BORDER}"/>'
         f'<circle cx="171" cy="414.5" r="7" fill="{SAGE}" opacity=".18"/>'
         f'<circle cx="171" cy="414.5" r="4" fill="{SAGE}"/>'
         + card.text(182, 418.5, "open to internships", 10.5, 500, TEXT, mono=True) + "</g>"
@@ -877,10 +878,10 @@ def card_about(d):
         ("a", "Kochi, Kerala, India. Late-night builds, early ships."),
     ]
     defs = '<clipPath id="miniAv"><circle cx="70" cy="61" r="19"/></clipPath>'
-    card.add(f'<rect x="28" y="22" width="1224" height="76" rx="16" fill="#141619" stroke="{BORDER}"/>')
+    card.add(f'<rect x="28" y="22" width="1224" height="76" rx="16" fill="#141416" stroke="{BORDER}"/>')
     card.add(f'<image x="51" y="42" width="38" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#miniAv)" href="data:image/png;base64,{d["avatar_b64"]}"/>')
     card.add(f'<circle cx="70" cy="61" r="19" fill="none" stroke="{BORDER}" stroke-width="2"/>')
-    card.add(f'<circle cx="84" cy="75" r="5.5" fill="{SAGE}" stroke="#141619" stroke-width="2"/>')
+    card.add(f'<circle cx="84" cy="75" r="5.5" fill="{SAGE}" stroke="#141416" stroke-width="2"/>')
     card.add(card.text(102, 55, "imtriplen", 16, 700, TEXT))
     card.add(card.text(102, 77, "online \u00b7 usually replies in a commit", 11.5, 500, SAGE, mono=True))
     for i, color in enumerate([ORANGE, BUTTER, SAGE]):
@@ -921,7 +922,7 @@ def card_about(d):
 
     for i, (side, lines, bw, bh, ry) in enumerate(rows):
         bx = 70 if side == "q" else 1210 - bw
-        fill = "#1A1C20" if side == "q" else ORANGE
+        fill = "#141416" if side == "q" else ORANGE
         stroke = BORDER if side == "q" else "none"
         txt_color = TEXT if side == "q" else DARK
         tail = (
@@ -939,7 +940,7 @@ def card_about(d):
             + inner + "</g>"
         )
         typ_x = 70 if side == "q" else 1210 - 56
-        typ_fill = "#1A1C20" if side == "q" else "#E97630"
+        typ_fill = "#141416" if side == "q" else "#B31217"
         dots = "".join(
             f'<circle cx="{typ_x+17+k*13}" cy="{ry+18}" r="3.4" fill="{MUTED if side == "q" else DARK}" '
             f'class="{A} dot" style="animation-delay:{k*0.13:.2f}s"/>' for k in range(3)
@@ -973,7 +974,7 @@ def card_stack(d):
         tint = mix(accent, TEXT, 0.3)
         return (
             f'<circle r="32" fill="{accent}" opacity=".055"/>'
-            f'<circle r="27" fill="#17191D" stroke="{accent}" stroke-opacity=".55" stroke-width="1.2"/>'
+            f'<circle r="27" fill="#141416" stroke="{accent}" stroke-opacity=".55" stroke-width="1.2"/>'
             '<circle r="27" fill="url(#glassG)"/>'
             '<circle r="20.5" fill="none" stroke="#FFFFFF" stroke-opacity=".05"/>'
             + logo(key, 0, 0, 20, tint)
@@ -1026,14 +1027,14 @@ def card_stack(d):
 
 
 def card_stats(d):
-    card = Card(630, 430, "GitHub stats as isometric three dimensional bars beside a gold rank coin")
+    card = Card(630, 430, "GitHub stats as isometric three dimensional bars beside a red rank coin")
     defs = (
         '<linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1">'
-        '<stop offset="0" stop-color="#FFF4C2"/><stop offset=".42" stop-color="#FFD45C"/>'
-        '<stop offset=".76" stop-color="#D99B27"/><stop offset="1" stop-color="#8A5B12"/></linearGradient>'
+        '<stop offset="0" stop-color="#FF9A9A"/><stop offset=".35" stop-color="#FF2B2B"/>'
+        '<stop offset=".72" stop-color="#B31217"/><stop offset="1" stop-color="#5A080B"/></linearGradient>'
         '<radialGradient id="goldR" cx="34%" cy="28%" r="76%">'
-        '<stop offset="0" stop-color="#FFF9DA"/><stop offset=".45" stop-color="#FFD45C"/>'
-        '<stop offset=".82" stop-color="#C88A1F"/><stop offset="1" stop-color="#7A4F10"/></radialGradient>'
+        '<stop offset="0" stop-color="#FFD9D9"/><stop offset=".45" stop-color="#FF2B2B"/>'
+        '<stop offset=".82" stop-color="#B31217"/><stop offset="1" stop-color="#5A080B"/></radialGradient>'
     )
     css = (
         kf("grow", [(0, "transform:scaleY(.03);opacity:.2"), (68, "transform:scaleY(1.05);opacity:1"),
@@ -1079,12 +1080,12 @@ def card_stats(d):
     card.add(f'<line x1="52" y1="{base_y}" x2="52" y2="150" stroke="{BORDER}" stroke-width="1" opacity=".5"/>')
     card.add(f'<circle cx="520" cy="214" r="76" fill="{ORANGE}" opacity=".08"/>')
     card.add(
-        f'<g class="{A} coin"><circle cx="520" cy="214" r="62" fill="url(#goldR)" stroke="#7A4F10" stroke-width="2"/>'
-        '<circle cx="520" cy="214" r="53" fill="none" stroke="#8A5B12" stroke-width="1.4" opacity=".7"/>'
-        '<circle cx="520" cy="214" r="47" fill="none" stroke="#FFF4C2" stroke-width="1" opacity=".55"/>'
+        f'<g class="{A} coin"><circle cx="520" cy="214" r="62" fill="url(#goldR)" stroke="#5A080B" stroke-width="2"/>'
+        '<circle cx="520" cy="214" r="53" fill="none" stroke="#FF6B6B" stroke-width="1.4" opacity=".7"/>'
+        '<circle cx="520" cy="214" r="47" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".55"/>'
         '<ellipse cx="500" cy="188" rx="18" ry="9" fill="#FFFFFF" opacity=".38" transform="rotate(-28 500 188)"/>'
-        + card.text(520, 235, d["rank"], 58, 800, "#4A3108", anchor="middle")
-        + card.text(520, 258, "GITHUB RANK", 7.5, 500, "#6B4810", anchor="middle", mono=True, ls="1.2")
+        + card.text(520, 235, d["rank"], 58, 800, TEXT, anchor="middle")
+        + card.text(520, 258, "GITHUB RANK", 7.5, 500, TEXT, anchor="middle", mono=True, ls="1.2")
         + "</g>"
     )
     card.add(card.text(520, 304, f"score {int(d['score'])}", 10, 500, mix(MUTED, BG, 0.15), anchor="middle", mono=True))
@@ -1154,7 +1155,7 @@ def card_languages(d):
         card.add(f'<circle cx="{legend_x}" cy="{y-4}" r="5" fill="{color}"/>')
         card.add(card.text(legend_x + 14, y, lang["name"], 13, 500, TEXT))
         card.add(card.text(596, y, f'{lang["pct"]:.1f}%', 11, 500, MUTED, anchor="end", mono=True))
-        card.add(f'<rect x="{legend_x}" y="{y+7}" width="210" height="3.5" rx="1.75" fill="#22252A"/>')
+        card.add(f'<rect x="{legend_x}" y="{y+7}" width="210" height="3.5" rx="1.75" fill="#242428"/>')
         card.add(f'<rect x="{legend_x}" y="{y+7}" width="{210*lang["pct"]/100:.1f}" height="3.5" rx="1.75" fill="{color}"/>')
     if d["sample"]:
         sample_pill(card, 486, 30)
@@ -1168,7 +1169,7 @@ def card_streak(d):
     defs = (
         '<linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{BUTTER}"/><stop offset=".55" stop-color="{ORANGE}"/>'
-        '<stop offset="1" stop-color="#E85D1F"/></linearGradient>'
+        '<stop offset="1" stop-color="#C4141A"/></linearGradient>'
     )
     radius = 54
     circ = 2 * math.pi * radius
@@ -1189,7 +1190,7 @@ def card_streak(d):
     card.add(card.text(240, 258, f'since {d["created"].strftime("%b %Y")}', 12, 500, MUTED, anchor="middle", mono=True))
     card.add(card.text(240, 278, "every square counts", 10, 500, mix(MUTED, BG, 0.2), anchor="middle", mono=True))
 
-    card.add(f'<circle cx="680" cy="190" r="{radius}" fill="none" stroke="#22252A" stroke-width="7"/>')
+    card.add(f'<circle cx="680" cy="190" r="{radius}" fill="none" stroke="#242428" stroke-width="7"/>')
     card.add(
         f'<circle class="{A} ringfill" cx="680" cy="190" r="{radius}" fill="none" stroke="{ORANGE}" stroke-width="7" '
         f'stroke-linecap="round" stroke-dasharray="{circ:.2f}" stroke-dashoffset="{target:.2f}" '
@@ -1203,8 +1204,8 @@ def card_streak(d):
     card.add(
         f'<g transform="translate(648,198) scale(.62)"><g class="{A} flame">'
         f'<path d="M0 20C-16 6-10-10 0-28 12-12 20 2 10 16 8 20 2 24 0 20Z" fill="url(#flameG)"/>'
-        '<path d="M0 14C-7 6-4-2 0-10 5-2 9 4 5 11 3 15 1 16 0 14Z" fill="#FFF4C2" opacity=".9"/>'
-        '<circle cx="3" cy="-30" r="2.2" fill="#FFD45C" opacity=".8"/>'
+        '<path d="M0 14C-7 6-4-2 0-10 5-2 9 4 5 11 3 15 1 16 0 14Z" fill="#FFFFFF" opacity=".9"/>'
+        '<circle cx="3" cy="-30" r="2.2" fill="#FFFFFF" opacity=".8"/>'
         "</g></g>"
     )
 
@@ -1289,13 +1290,13 @@ def card_tetris(d):
     crane_x = grid_x + 52 * step + cell / 2 if STATIC else grid_x + cell / 2
     card.add(
         f'<g transform="translate({crane_x:.2f},104)"><g class="{A}" style="animation:craneMove 16s linear infinite">'
-        '<g><rect x="-23" y="-11" width="46" height="22" rx="6" fill="#FFD45C" stroke="#6B4B0E" stroke-width="1.4"/>'
-        '<circle cx="-13" cy="12" r="3.2" fill="#1A1C20" stroke="#FFD45C" stroke-width="1"/>'
-        '<circle cx="13" cy="12" r="3.2" fill="#1A1C20" stroke="#FFD45C" stroke-width="1"/>'
-        '<rect x="-6" y="-5" width="12" height="5" rx="1.5" fill="#6B4B0E" opacity=".6"/>'
-        '<path d="M0 11v20" stroke="#FFD45C" stroke-width="2"/>'
-        '<path d="M-8 32l8 7 8-7" fill="none" stroke="#FFD45C" stroke-width="2" stroke-linecap="round"/>'
-        f'<rect x="-7" y="39" width="14" height="12" rx="2" fill="{ORANGE}" stroke="#6B4B0E" stroke-width="1"/>'
+        '<g><rect x="-23" y="-11" width="46" height="22" rx="6" fill="#FFFFFF" stroke="#5A080B" stroke-width="1.4"/>'
+        '<circle cx="-13" cy="12" r="3.2" fill="#141416" stroke="#FFFFFF" stroke-width="1"/>'
+        '<circle cx="13" cy="12" r="3.2" fill="#141416" stroke="#FFFFFF" stroke-width="1"/>'
+        '<rect x="-6" y="-5" width="12" height="5" rx="1.5" fill="#5A080B" opacity=".6"/>'
+        '<path d="M0 11v20" stroke="#FFFFFF" stroke-width="2"/>'
+        '<path d="M-8 32l8 7 8-7" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>'
+        f'<rect x="-7" y="39" width="14" height="12" rx="2" fill="{ORANGE}" stroke="#5A080B" stroke-width="1"/>'
         "</g></g></g>"
     )
     crane_frames = []
@@ -1321,7 +1322,7 @@ def card_tetris(d):
         card.add(
             f'<g class="{A} markerShow">'
             f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="{cell*0.62:.1f}" fill="none" stroke="{BUTTER}" stroke-width="1.5" opacity=".9"/>'
-            f'<g><rect x="{tx:.1f}" y="{ty:.1f}" width="{lw:.1f}" height="22" rx="11" fill="#1B1D21" stroke="{BUTTER}" stroke-width=".8"/>'
+            f'<g><rect x="{tx:.1f}" y="{ty:.1f}" width="{lw:.1f}" height="22" rx="11" fill="#141416" stroke="{BUTTER}" stroke-width=".8"/>'
             f'<circle cx="{tx+11:.1f}" cy="{ty+11:.1f}" r="3" fill="{BUTTER}"/>'
             + card.text(tx + 19, ty + 14.5, label, 10, 500, TEXT, mono=True)
             + f'<path d="M{bx-5:.1f},{ty+22 if b_row>=2 else ty:.1f} l5,5 l5,-5 z" fill="{BUTTER}"/></g></g>'
@@ -1354,8 +1355,8 @@ def card_activity(d):
         days.insert(0, {"date": "", "count": 0})
     defs = (
         '<linearGradient id="frontG" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="{ORANGE}"/><stop offset=".55" stop-color="#E97530"/>'
-        '<stop offset="1" stop-color="#7A3A14"/></linearGradient>'
+        f'<stop offset="0" stop-color="{ORANGE}"/><stop offset=".55" stop-color="#C4141A"/>'
+        '<stop offset="1" stop-color="#4A0709"/></linearGradient>'
     )
     css = (
         kf("rise", [(0, "transform:scaleY(.02)"), (72, "transform:scaleY(1.04)"), (100, "transform:scaleY(1)")])
@@ -1372,7 +1373,7 @@ def card_activity(d):
     for i, count in enumerate(counts):
         h = 10 + 126 * (math.log(count + 1) / math.log(maxc + 1))
         tops.append((x0 + i * step, floor - h))
-    card.add(f'<polygon points="60,{floor} 1228,{floor} 1240,{floor+14} 72,{floor+14}" fill="#15171A" stroke="{BORDER}"/>')
+    card.add(f'<polygon points="60,{floor} 1228,{floor} 1240,{floor+14} 72,{floor+14}" fill="#121214" stroke="{BORDER}"/>')
     for gx in range(70, 1240, 58):
         card.add(f'<line x1="{gx}" y1="{floor+2}" x2="{gx+12}" y2="{floor+14}" stroke="{BORDER}" stroke-width=".8" opacity=".8"/>')
     card.add(f'<line x1="64" y1="{floor+7}" x2="1234" y2="{floor+7}" stroke="{BORDER}" stroke-width=".8" opacity=".7"/>')
@@ -1409,7 +1410,7 @@ def card_activity(d):
     ty = max(py - 42, 112)
     card.add(f'<line x1="{px:.2f}" y1="{ty+22:.2f}" x2="{px:.2f}" y2="{py-7:.2f}" stroke="{BUTTER}" stroke-width="1" opacity=".7"/>')
     card.add(
-        f'<g><rect x="{tx:.2f}" y="{ty:.2f}" width="{lw:.2f}" height="22" rx="11" fill="#1B1D21" stroke="{BUTTER}" stroke-width=".8"/>'
+        f'<g><rect x="{tx:.2f}" y="{ty:.2f}" width="{lw:.2f}" height="22" rx="11" fill="#141416" stroke="{BUTTER}" stroke-width=".8"/>'
         f'<circle cx="{tx+11:.2f}" cy="{ty+11:.2f}" r="3" fill="{BUTTER}"/>'
         + card.text(tx + 19, ty + 14.5, label, 9.5, 500, TEXT, mono=True) + "</g>"
     )
@@ -1422,20 +1423,20 @@ def card_activity(d):
 
 
 def card_trophies(d):
-    card = Card(1280, 430, "Seven auto ranked three dimensional trophies in gold silver and bronze")
+    card = Card(1280, 430, "Seven auto ranked three dimensional trophies in red, white and graphite")
     defs = (
         '<linearGradient id="goldM" x1="0" y1="0" x2="1" y2="0">'
-        '<stop offset="0" stop-color="#7A4F10"/><stop offset=".22" stop-color="#FFD45C"/>'
-        '<stop offset=".42" stop-color="#FFF6CC"/><stop offset=".62" stop-color="#F2B62B"/>'
-        '<stop offset=".82" stop-color="#FFE08A"/><stop offset="1" stop-color="#7A4F10"/></linearGradient>'
+        '<stop offset="0" stop-color="#5A080B"/><stop offset=".22" stop-color="#FF2B2B"/>'
+        '<stop offset=".42" stop-color="#FF9A9A"/><stop offset=".62" stop-color="#B31217"/>'
+        '<stop offset=".82" stop-color="#FF6B6B"/><stop offset="1" stop-color="#5A080B"/></linearGradient>'
         '<linearGradient id="silverM" x1="0" y1="0" x2="1" y2="0">'
-        '<stop offset="0" stop-color="#4E545C"/><stop offset=".22" stop-color="#C9CED6"/>'
-        '<stop offset=".42" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#9AA1AA"/>'
-        '<stop offset=".82" stop-color="#E4E8EE"/><stop offset="1" stop-color="#4E545C"/></linearGradient>'
+        '<stop offset="0" stop-color="#4E4E53"/><stop offset=".22" stop-color="#D9D9DE"/>'
+        '<stop offset=".42" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#9A9A9F"/>'
+        '<stop offset=".82" stop-color="#F0F0F3"/><stop offset="1" stop-color="#4E4E53"/></linearGradient>'
         '<linearGradient id="bronzeM" x1="0" y1="0" x2="1" y2="0">'
-        '<stop offset="0" stop-color="#4A2811"/><stop offset=".22" stop-color="#C97B3E"/>'
-        '<stop offset=".42" stop-color="#F3BE8C"/><stop offset=".62" stop-color="#A55A2A"/>'
-        '<stop offset=".82" stop-color="#E6A06A"/><stop offset="1" stop-color="#4A2811"/></linearGradient>'
+        '<stop offset="0" stop-color="#3A3A3E"/><stop offset=".22" stop-color="#8A8A90"/>'
+        '<stop offset=".42" stop-color="#C9C9CE"/><stop offset=".62" stop-color="#6E6E74"/>'
+        '<stop offset=".82" stop-color="#A8A8AE"/><stop offset="1" stop-color="#3A3A3E"/></linearGradient>'
         '<linearGradient id="spotG" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{BUTTER}" stop-opacity=".14"/>'
         f'<stop offset="1" stop-color="{BUTTER}" stop-opacity="0"/></linearGradient>'
@@ -1459,7 +1460,7 @@ def card_trophies(d):
         ("ISSUES", d["issues"], 60, 18, "issues"),
         ("YEARS", d["age_years"], 4, 2, "years"),
     ]
-    palette = {"gold": BUTTER, "silver": "#C9CED6", "bronze": "#C97B3E"}
+    palette = {"gold": ORANGE, "silver": "#D9D9DE", "bronze": "#8A8A90"}
     cols = 7
     left = 48
     gap = 12
@@ -1476,30 +1477,30 @@ def card_trophies(d):
         card.add(f'<ellipse cx="{cx:.1f}" cy="300" rx="50" ry="12" fill="{accent}" opacity=".10"/>')
         card.add(
             f'<g transform="translate({cx:.1f},294)">'
-            '<polygon points="-52,0 0,-24 52,0 0,24" fill="#1F2228" stroke="#3A3E46" stroke-width="1"/>'
-            '<polygon points="-52,0 0,24 0,52 -52,28" fill="#15171A" stroke="#2C3037"/>'
-            '<polygon points="52,0 0,24 0,52 52,28" fill="#1A1D21" stroke="#2C3037"/>'
-            + card.text(0, 30, f"{i+1:02d}", 10, 700, "#6D747E", anchor="middle", mono=True)
+            '<polygon points="-52,0 0,-24 52,0 0,24" fill="#1A1A1C" stroke="#3A3A3E" stroke-width="1"/>'
+            '<polygon points="-52,0 0,24 0,52 -52,28" fill="#121214" stroke="#2A2A2E"/>'
+            '<polygon points="52,0 0,24 0,52 52,28" fill="#161618" stroke="#2A2A2E"/>'
+            + card.text(0, 30, f"{i+1:02d}", 10, 700, "#77777D", anchor="middle", mono=True)
             + "</g>"
         )
         card.add(
             f'<g transform="translate({cx:.1f},240)"><g class="{A} tfloat" style="animation-delay:{i*0.22:.2f}s">'
             '<g class="' + A + ' tin" style="animation-delay:' + f'{i*0.07:.2f}s">'
-            f'<path d="M-38-62 L38-62 C38-18 22 4 0 10 C-22 4 -38-18 -38-62 Z" fill="{metal}" stroke="#4A3A1C" stroke-width="1"/>'
+            f'<path d="M-38-62 L38-62 C38-18 22 4 0 10 C-22 4 -38-18 -38-62 Z" fill="{metal}" stroke="#303034" stroke-width="1"/>'
             f'<path d="M-38-52 C-63-52 -63-16 -33-12" fill="none" stroke="{metal}" stroke-width="6" stroke-linecap="round"/>'
             f'<path d="M38-52 C63-52 63-16 33-12" fill="none" stroke="{metal}" stroke-width="6" stroke-linecap="round"/>'
-            f'<rect x="-44" y="-68" width="88" height="9" rx="4.5" fill="{metal}" stroke="#4A3A1C" stroke-width=".8"/>'
+            f'<rect x="-44" y="-68" width="88" height="9" rx="4.5" fill="{metal}" stroke="#303034" stroke-width=".8"/>'
             '<g clip-path="url(#cupclip)"><rect class="' + A + '" x="-70" y="-72" width="26" height="90" fill="#FFFFFF" opacity=".35" style="animation:turn 6s linear infinite"/></g>'
-            f'<rect x="-6" y="9" width="12" height="28" rx="3" fill="{metal}" stroke="#4A3A1C" stroke-width=".8"/>'
-            f'<path d="M-24 36 L24 36 L31 50 L-31 50 Z" fill="{metal}" stroke="#4A3A1C" stroke-width=".9"/>'
-            f'<rect x="-33" y="50" width="66" height="7" rx="2" fill="{metal}" stroke="#4A3A1C" stroke-width=".8"/>'
-            + card.text(0, -26, tier[0].upper(), 27, 800, "#2A210C" if tier == "gold" else "#20242A" if tier == "silver" else "#2A1509", anchor="middle")
+            f'<rect x="-6" y="9" width="12" height="28" rx="3" fill="{metal}" stroke="#303034" stroke-width=".8"/>'
+            f'<path d="M-24 36 L24 36 L31 50 L-31 50 Z" fill="{metal}" stroke="#303034" stroke-width=".9"/>'
+            f'<rect x="-33" y="50" width="66" height="7" rx="2" fill="{metal}" stroke="#303034" stroke-width=".8"/>'
+            + card.text(0, -26, tier[0].upper(), 27, 800, "#160203" if tier == "gold" else "#151517" if tier == "silver" else "#F7F7F7", anchor="middle")
             + "</g></g></g>"
         )
         shown = f"{value:,.1f}y" if key == "years" else f"{int(value):,}"
         card.add(card.text(cx, 352, label, 8.5, 500, MUTED, anchor="middle", mono=True, ls="1"))
         card.add(card.text(cx, 380, shown, 21, 700, TEXT, anchor="middle"))
-        card.add(f'<rect x="{cx-width*0.4:.1f}" y="392" width="{width*0.8:.1f}" height="5" rx="2.5" fill="#22252A"/>')
+        card.add(f'<rect x="{cx-width*0.4:.1f}" y="392" width="{width*0.8:.1f}" height="5" rx="2.5" fill="#242428"/>')
         card.add(f'<rect x="{cx-width*0.4:.1f}" y="392" width="{width*0.8*ratio:.1f}" height="5" rx="2.5" fill="{accent}"/>')
         card.add(card.text(cx, 412, tier.upper(), 8, 500, accent, anchor="middle", mono=True, ls="1.4"))
     if d["sample"]:
@@ -1573,7 +1574,7 @@ def card_achievements(d):
             f'<g transform="translate({cx:.1f},{cy})">'
             f'<g class="{A} badge" style="animation-delay:{i*0.09:.2f}s">'
             f'<g class="{A} bflip" style="animation-delay:{i*0.42:.2f}s">'
-            f'<polygon points="{hexo}" fill="#15171A" stroke="{accent}" stroke-width="2"/>'
+            f'<polygon points="{hexo}" fill="#121214" stroke="{accent}" stroke-width="2"/>'
             f'<polygon points="{hexi}" fill="none" stroke="{accent}" stroke-width="1" opacity=".35"/>'
             + glyph(badge.get("glyph", "star"), accent)
             + f'<g transform="translate(30,32)"><rect x="-15" y="-9" width="30" height="18" rx="9" fill="{accent}"/>'
@@ -1680,9 +1681,9 @@ def card_links(d):
         accent = accents[i % len(accents)]
         card.add(
             f'<a href="{E(href)}"><g>'
-            f'<rect x="{x:.2f}" y="{y}" width="{width:.2f}" height="76" rx="14" fill="#16181C" stroke="{BORDER}"/>'
+            f'<rect x="{x:.2f}" y="{y}" width="{width:.2f}" height="76" rx="14" fill="#141416" stroke="{BORDER}"/>'
             f'<rect x="{x+10:.2f}" y="{y+8}" width="{width-20:.2f}" height="1" fill="#FFFFFF" opacity=".05"/>'
-            + logo(icon, x + 28, y + 38, 22, None)
+            + logo(icon, x + 28, y + 38, 22, accent)
             + card.text(x + 46, y + 43, label, 12.5, 500, TEXT)
             + f'<line x1="{x+18:.2f}" y1="{y+62}" x2="{x+width-18:.2f}" y2="{y+62}" stroke="{accent}" stroke-width="2" opacity=".9" filter="url(#linkGlow)"/>'
             + f'<line x1="{x+18:.2f}" y1="{y+62}" x2="{x+width-18:.2f}" y2="{y+62}" stroke="{accent}" stroke-width="1.4"/>'
